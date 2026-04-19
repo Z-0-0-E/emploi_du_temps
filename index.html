@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Emploi du temps - Random</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #edf7ee;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card {
+    width: 90%;
+    max-width: 420px;
+    background: #ffffff;
+    border-radius: 14px;
+    border: 3px solid #6cc47f;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.10);
+    padding: 18px;
+    margin-bottom: 28px;
+  }
+
+  .title {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    margin: 6px 0;
+    font-size: 16px;
+  }
+
+  .time {
+    font-weight: bold;
+    color: #333;
+  }
+
+  .activity {
+    color: #555;
+  }
+
+  .blank-input {
+    width: 48%;
+    padding: 6px;
+    font-size: 14px;
+    border-radius: 6px;
+    border: 1px solid #a7dcb4;
+  }
+</style>
+</head>
+<body>
+
+<div id="randomSchedule" class="card"></div>
+
+<div class="card">
+  <div class="title">Compléter l'emploi du temps</div>
+
+  <div id="blankTable"></div>
+</div>
+
+<script>
+const schedules = [
+  [
+    ["6h30","se réveiller"],
+    ["7h00","petit-déjeuner"],
+    ["9h30-11h00","cours de musique"],
+    ["13h00","faire du sport"],
+    ["16h00-17h30","cours de maths"],
+    ["19h30","regarder un film"],
+    ["22h30","boire de la bière"]
+  ],
+  [
+    ["7h00","se lever"],
+    ["8h00","faire ses devoirs"],
+    ["10h30-12h00","cours d'informatique"],
+    ["14h00","aller au cinéma"],
+    ["18h30-20h00","cours d'anglais"],
+    ["21h00","passer du temps sur Internet"],
+    ["23h30","se coucher"]
+  ],
+  [
+    ["9h00","se réveiller"],
+    ["9h30","petit-déjeuner"],
+    ["11h00","aller à la bibliothèque"],
+    ["14h00-15h30","cours d'histoire"],
+    ["17h30","voir un ami"],
+    ["20h00","dîner"],
+    ["22h45","se coucher"]
+  ]
+];
+
+function displayRandomSchedule() {
+  const s = schedules[Math.floor(Math.random() * schedules.length)];
+  let html = `<div class="title">Emploi du temps</div>`;
+  s.forEach(item => {
+    html += `
+      <div class="row">
+        <div class="time">${item[0]}</div>
+        <div class="activity">${item[1]}</div>
+      </div>
+    `;
+  });
+  document.getElementById("randomSchedule").innerHTML = html;
+
+  // 生成空白表（同样行数）
+  let blankHTML = "";
+  s.forEach(() => {
+    blankHTML += `
+      <div class="row">
+        <input class="blank-input" placeholder="Heure" />
+        <input class="blank-input" placeholder="Activité" />
+      </div>
+    `;
+  });
+  document.getElementById("blankTable").innerHTML = blankHTML;
+}
+
+displayRandomSchedule();
+</script>
+
+</body>
+</html>
